@@ -1,0 +1,29 @@
+=== compute-runner self-test ===
+date (UTC): 2026-11-27 07:02:38 UTC
+runner: Linux runnervm3lb7s 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+
+--- CPU ---
+4
+model name	: AMD EPYC 7763 64-Core Processor
+
+--- RAM ---
+               total        used        free      shared  buff/cache   available
+Mem:           15983         890       14555          41         860       15092
+Swap:           3071           0        3071
+
+--- Disk ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   58G   87G  40% /
+
+--- Runtimes ---
+Python 3.14.4
+v24.22.3
+
+--- CPU load test (hashlib loop, ~20s) ---
+sha256 iterations: 39338000
+
+real	0m20.018s
+user	0m20.010s
+sys	0m0.006s
+
+SELFTEST OK
