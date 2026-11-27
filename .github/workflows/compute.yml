@@ -1,0 +1,38 @@
+name: compute
+
+on:
+  push:
+    paths:
+      - "job/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run job
+        continue-on-error: true
+        run: |
+          set +e
+          mkdir -p out
+          bash job/run.sh 2>&1 | tee job/output.log
+          exit 0
+
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add job/output.log
+          if [ -d out ]; then git add out; fi
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "compute result"
+            git push
+          fi
